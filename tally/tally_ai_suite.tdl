@@ -1,0 +1,71 @@
+;; ============================================================
+;; Tally AI Automation Suite — TallyPrime Helper TDL
+;; Load this via TallyPrime > F12 > Advanced Config > TDL
+;; This TDL enables required data exports and creates
+;; a Suspense Ledger for self-healing voucher imports.
+;; ============================================================
+
+;; ─── 1. Auto-Create Suspense Ledger ───────────────────────
+[Collection: SuspenseLedgerCheck]
+    Type    : Ledger
+    Filter  : IsSuspense
+
+[System: Formula]
+    IsSuspense : $Name = "Suspense Ledger"
+
+;; ─── 2. Extended Ledger Export Collection ─────────────────
+[Collection: AILedgerExportCol]
+    Type    : Ledger
+    Fetch   : Name, Parent, ClosingBalance, OpeningBalance, GSTRegistrationType, GSTPartyType
+
+;; ─── 3. Extended Voucher Export with GST Fields ───────────
+[Collection: AIVoucherExportCol]
+    Type    : Voucher
+    Fetch   : Date, VoucherTypeName, VoucherNumber, PartyLedgerName, Amount, Narration, LedgerEntries, GSTLedgerEntries, PlaceOfSupply
+
+;; ─── 4. Stock Item Full Export ────────────────────────────
+[Collection: AIStockExportCol]
+    Type    : StockItem
+    Fetch   : Name, Parent, BaseUnits, OpeningBalance, ClosingBalance, Rate, GSTDetails
+
+;; ─── 5. Company Info Collection ───────────────────────────
+[Collection: AICompanyInfo]
+    Type    : Company
+    Fetch   : Name, Address, PINCode, Country, State, PhoneNumber, Email, GSTIN
+
+;; ─── 6. Quick Summary Report for Dashboard ────────────────
+[Report: AI_Dashboard_Summary]
+    Form    : AI_Dashboard_Form
+
+[Form: AI_Dashboard_Form]
+    Parts   : AI_Dashboard_Part
+    XMLTag  : "AIDASHBOARD"
+
+[Part: AI_Dashboard_Part]
+    Lines   : AI_Dashboard_Line
+    Repeat  : AI_Dashboard_Line : AIVoucherExportCol
+    XMLTag  : "VOUCHERS"
+
+[Line: AI_Dashboard_Line]
+    Fields  : AI_Date_Fld, AI_Type_Fld, AI_Party_Fld, AI_Amt_Fld
+
+[Field: AI_Date_Fld]
+    Set     : $Date
+    XMLTag  : "DATE"
+
+[Field: AI_Type_Fld]
+    Set     : $VoucherTypeName
+    XMLTag  : "VTYPE"
+
+[Field: AI_Party_Fld]
+    Set     : $PartyLedgerName
+    XMLTag  : "PARTY"
+
+[Field: AI_Amt_Fld]
+    Set     : $Amount
+    XMLTag  : "AMT"
+
+;; ─── 7. Activate TallyPrime as HTTP Server ────────────────
+;; NOTE: Ensure TallyPrime is set to act as "Both" (Client+Server)
+;; in F1: Help > Settings > Connectivity > TallyPrime acts as
+;; Port: 9000 (must match backend TALLY_URL)

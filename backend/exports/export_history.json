@@ -1,0 +1,59 @@
+[
+    {
+        "id": 4,
+        "filename": "tally_export_20260529_095658.xlsx",
+        "reports": [
+            "stock items"
+        ],
+        "company_name": "Advent Electronics",
+        "item_count": 55,
+        "is_mock": false,
+        "download_url": "/download/tally_export_20260529_095658.xlsx",
+        "timestamp": "2026-05-29 09:56:58"
+    },
+    {
+        "id": 3,
+        "filename": "tally_export_20260529_095645.xlsx",
+        "reports": [
+            "ledger",
+            "group"
+        ],
+        "company_name": "Advent Electronics",
+        "item_count": 0,
+        "is_mock": false,
+        "download_url": "/download/tally_export_20260529_095645.xlsx",
+        "timestamp": "2026-05-29 09:56:45"
+    },
+    {
+        "id": 2,
+        "filename": "tally_export_20260529_095612.xlsx",
+        "reports": [
+            "ledger",
+            "group"
+        ],
+        "company_name": "Advent Electronics",
+        "item_count": 0,
+        "is_mock": false,
+        "download_url": "/download/tally_export_20260529_095612.xlsx",
+        "timestamp": "2026-05-29 09:56:12"
+    },
+    {
+        "id": 1,
+        "filename": "tally_export_20260529_095107.xlsx",
+        "reports": [
+            "sales",
+            "purchase",
+            "receipt",
+            "payment",
+            "contra",
+            "journal",
+            "debit note",
+            "credit note"
+        ],
+        "company_name": "Advent Electronics",
+        "item_count": 0,
+        "is_mock": false,
+        "download_url": "/download/tally_export_20260529_095107.xlsx",
+        "timestamp": "2026-05-29 09:51:07"
+    }
+]

@@ -1,0 +1,36 @@
+# Core API Framework
+fastapi>=0.100.0
+uvicorn>=0.22.0
+
+# HTTP & Networking
+requests>=2.31.0
+httpx>=0.25.0
+
+# Data Processing
+openpyxl>=3.1.2
+pandas>=2.0.0
+pydantic>=2.0
+
+# File Handling
+python-multipart>=0.0.6
+aiofiles>=23.1.0
+
+# OCR & Image Processing
+Pillow>=10.0.0
+pytesseract>=0.3.10
+pdfplumber>=0.10.0
+pdf2image>=1.16.3
+
+# Authentication
+python-jose[cryptography]>=3.3.0
+passlib[bcrypt]>=1.7.4
+
+# AI / LLM (Optional - falls back to rule-based if no key)
+google-generativeai>=0.7.0
+
+# Background Scheduling
+apscheduler>=3.10.0
+
+# Packaging / Build
+pywebview>=4.4.1
+pyinstaller>=6.0

@@ -1,0 +1,21 @@
+[
+    {
+        "id": 1,
+        "filename": "uploaded_095728858085_tally_export_20260529_095658.xlsx",
+        "file_type": ".xlsx",
+        "status": "Dry-Run Validated",
+        "record_count": 57,
+        "logs": [
+            "Started pipeline parsing for file: uploaded_095728858085_tally_export_20260529_095658.xlsx",
+            "Format identified: Excel. Launching pandas engine.",
+            "Mapped headers: {}",
+            "[WARNING] Could not identify 'Amount' column. Defaulting all lines to 0.0.",
+            "[WARNING] Could not identify 'Party/Customer' column. Mapping entries to 'Suspense Ledger'.",
+            "Spreadsheet normalization complete. Loaded 57 transactions.",
+            "Target company identified: Advent Electronics",
+            "[DRY-RUN] Verification complete. System is fully balanced and prepared."
+        ],
+        "errors_fixed": [],
+        "timestamp": "2026-05-29 09:57:29"
+    }
+]

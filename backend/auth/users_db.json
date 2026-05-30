@@ -1,0 +1,26 @@
+[
+  {
+    "username": "admin",
+    "full_name": "System Administrator",
+    "role": "admin",
+    "hashed_password": "$2b$12$p8IfeASSQK9NOTTqvjI1sOGzPmu.XmtjtEF3T0NQ0bxIzFIbxy1vm",
+    "email": "admin@tallyai.local",
+    "is_active": true
+  },
+  {
+    "username": "accountant",
+    "full_name": "Senior Accountant",
+    "role": "accountant",
+    "hashed_password": "$2b$12$a1Z2m2mryGQwJNdEOubwKOXmYoSwrA9QUN0eVKSrMvj9b2acW6AHK",
+    "email": "accountant@tallyai.local",
+    "is_active": true
+  },
+  {
+    "username": "viewer",
+    "full_name": "Report Viewer",
+    "role": "viewer",
+    "hashed_password": "$2b$12$xbzXFX.mpnojQqzsJYlOz.ULe35YrOkjhlT5zTDSIEXBsGwJNsotW",
+    "email": "viewer@tallyai.local",
+    "is_active": true
+  }
+]

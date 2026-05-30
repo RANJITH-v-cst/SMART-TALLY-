@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Tally – Your AI-Powered Business Brain</title>
+  <meta name="description" content="Smart Tally: AI-powered CFO Assistant for Tally ERP — real-time analytics, predictions, GST, vouchers, and more via natural language chat.">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- ── ANIMATED BACKGROUND ── -->
+<div class="bg-orbs" aria-hidden="true">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<!-- ── AUTH MODAL ── -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal-card">
+    <div class="modal-logo">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="white" style="width:26px;height:26px">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+      </svg>
+    </div>
+    <h1 class="modal-title">Tally AI Suite</h1>
+    <p class="modal-sub">Sign in to access the automation platform</p>
+    <div class="modal-error" id="authError"></div>
+    <div class="form-group">
+      <label class="form-label" for="loginUsername">Username</label>
+      <input class="form-input" type="text" id="loginUsername" placeholder="Enter username" autocomplete="username">
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="loginPassword">Password</label>
+      <input class="form-input" type="password" id="loginPassword" placeholder="Enter password" autocomplete="current-password">
+    </div>
+    <button class="btn btn-primary btn-full btn-lg" id="loginBtn" type="button">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:18px;height:18px"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9"/></svg>
+      Sign In
+    </button>
+    <p class="modal-hint">
+      Default credentials: <code>admin / tally123</code> &nbsp;|&nbsp; <code>accountant / acc@2026</code> &nbsp;|&nbsp; <code>viewer / view@2026</code>
+    </p>
+  </div>
+</div>
+
+<!-- ── APP SHELL ── -->
+<div class="app-shell" id="appShell" style="display:none">
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar" id="sidebar" role="navigation" aria-label="Main Navigation">
+    <div class="sidebar-header">
+      <div class="sidebar-logo" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5M9 11.25v1.5M12 9v3.75m3-6v6"/>
+        </svg>
+      </div>
+      <div class="sidebar-brand">
+          <div class="sidebar-brand-name">Smart Tally</div>
+          <div class="sidebar-brand-sub">Your AI-Powered Business Brain</div>
+        </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Overview</div>
+      <a class="nav-item active" id="nav-dashboard" data-panel="dashboardPanel" href="#" role="button" aria-label="Dashboard">
+        <span class="nav-item-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:20px;height:20px"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/></svg></span>
+        <span class="nav-item-label">Dashboard</span>
+      </a>
+
+      <div class="nav-section-label">Intelligence</div>
+      <a class="nav-item" id="nav-chat" data-panel="chatPanel" href="#" role="button" aria-label="AI Chat">
+        <span class="nav-item-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:20px;height:20px"><path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z"/></svg></span>
+        <span class="nav-item-label">AI Chat</span>
+        <span class="nav-badge">AI</span>
+      </a>
+      <a class="nav-item" id="nav-ocr" data-panel="ocrPanel" href="#" role="button" aria-label="OCR Scanner">
+        <span class="nav-item-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:20px;height:20px"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 3.75H6A2.25 2.25 0 003.75 6v1.5M16.5 3.75H18A2.25 2.25 0 0120.25 6v1.5m0 9V18A2.25 2.25 0 0118 20.25h-1.5m-9 0H6A2.25 2.25 0 013.75 18v-1.5M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg></span>
+        <span class="nav-item-label">OCR Scanner</span>
+        <span class="nav-badge">🔥</span>
+      </a>
+
+      <div class="nav-section-label">Data</div>
+      <a class="nav-item" id="nav-import" data-panel="importPanel" href="#" role="button" aria-label="Smart Importer">
+        <span class="nav-item-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:20px;height:20px"><path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z"/></svg></span>
+        <span class="nav-item-label">Smart Import</span>
+      </a>
+      <a class="nav-item" id="nav-export" data-panel="exportPanel" href="#" role="button" aria-label="Export Hub">
+        <span class="nav-item-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:20px;height:20px"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/></svg></span>
+        <span class="nav-item-label">Export Hub</span>
+      </a>
+      <a class="nav-item" id="nav-bulk" data-panel="bulkPanel" href="#" role="button" aria-label="Bulk Migration">
+        <span class="nav-item-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:20px;height:20px"><path stroke-linecap="round" stroke-linejoin="round" d="M6 6.878V6a2.25 2.25 0 012.25-2.25h7.5A2.25 2.25 0 0118 6v.878m-12 0c.235-.083.487-.128.75-.128h10.5c.263 0 .515.045.75.128m-12 0A2.25 2.25 0 004.5 9v.878m13.5-3A2.25 2.25 0 0119.5 9v.878m0 0a2.246 2.246 0 00-.75-.128H5.25c-.263 0-.515.045-.75.128m15 0A2.25 2.25 0 0121 12v6a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 18v-6c0-.98.626-1.813 1.5-2.122"/></svg></span>
+        <span class="nav-item-label">Bulk Migration</span>
+      </a>
+
+      <div class="nav-section-label">History</div>
+      <a class="nav-item" id="nav-logs" data-panel="logsPanel" href="#" role="button" aria-label="Logs">
+        <span class="nav-item-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:20px;height:20px"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span>
+        <span class="nav-item-label">Logs & History</span>
+      </a>
+      <a class="nav-item" id="nav-settings" data-panel="settingsPanel" href="#" role="button" aria-label="Settings">
+        <span class="nav-item-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:20px;height:20px"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg></span>
+        <span class="nav-item-label">Settings</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-info-widget" id="userWidget" role="button" tabindex="0" aria-label="User profile" title="Click to sign out">
+        <div class="user-avatar" id="userAvatarInitial">A</div>
+        <div>
+          <div class="user-name" id="userDisplayName">Admin</div>
+          <div class="user-role" id="userDisplayRole">Administrator</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── MAIN CONTENT ── -->
+  <div class="main-content">
+
+    <!-- TOP BAR -->
+    <header class="top-bar" role="banner">
+      <div class="top-bar-left">
+        <h1 class="page-title" id="pageTitle">Analytics Dashboard</h1>
+        <span class="page-subtitle" id="pageSubtitle">Live data overview for current financial year</span>
+      </div>
+      <div class="top-bar-right">
+        <div class="sync-chip" id="syncChip" role="button" tabindex="0" aria-label="Sync status" title="Click to trigger manual sync">
+          <svg id="syncIcon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/>
+          </svg>
+          <span id="syncText">Sync</span>
+        </div>
+        <div class="tally-badge checking" id="tallyBadge" aria-live="polite">
+          <span class="badge-dot" aria-hidden="true"></span>
+          <span id="tallyBadgeText">Checking...</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTENT AREA -->
+    <main class="content-area" id="contentArea" role="main">
+
+      <!-- ════════════════════════════════════ -->
+      <!-- PANEL 1: DASHBOARD                  -->
+      <!-- ════════════════════════════════════ -->
+      <section class="page-panel active" id="dashboardPanel" aria-label="Dashboard">
+        <!-- KPI Cards -->
+        <div class="kpi-grid" id="kpiGrid">
+          <div class="kpi-card" style="--kpi-color: linear-gradient(90deg,var(--clr-primary),var(--clr-accent)); --kpi-bg: hsla(258,90%,66%,0.12)">
+            <div class="kpi-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="var(--clr-primary)" style="width:20px;height:20px"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z"/></svg></div>
+            <div class="kpi-label">Total Sales</div>
+            <div class="kpi-value" id="kpiSales">₹0</div>
+            <div class="kpi-sub">Current financial year</div>
+          </div>
+          <div class="kpi-card" style="--kpi-color: linear-gradient(90deg,var(--clr-coral),hsl(15,80%,60%)); --kpi-bg: hsla(355,80%,63%,0.12)">
+            <div class="kpi-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="var(--clr-coral)" style="width:20px;height:20px"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg></div>
+            <div class="kpi-label">Total Purchases</div>
+            <div class="kpi-value" id="kpiPurchases">₹0</div>
+            <div class="kpi-sub">Current financial year</div>
+          </div>
+          <div class="kpi-card" style="--kpi-color: linear-gradient(90deg,var(--clr-emerald),hsl(170,70%,45%)); --kpi-bg: hsla(152,70%,50%,0.12)">
+            <div class="kpi-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="var(--clr-emerald)" style="width:20px;height:20px"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6L9 12.75l4.286-4.286a11.948 11.948 0 014.306 6.43l.776 2.898m0 0l3.182-5.511m-3.182 5.51l-5.511-3.181"/></svg></div>
+            <div class="kpi-label">Net Profit</div>
+            <div class="kpi-value" id="kpiProfit">₹0</div>
+            <div class="kpi-sub" id="kpiProfitMargin">Margin: 0%</div>
+          </div>
+          <div class="kpi-card" style="--kpi-color: linear-gradient(90deg,var(--clr-amber),hsl(30,90%,55%)); --kpi-bg: hsla(38,90%,60%,0.12)">
+            <div class="kpi-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="var(--clr-amber)" style="width:20px;height:20px"><path stroke-linecap="round" stroke-linejoin="round" d="M9 14.25l6-6m4.5-3.493V21.75l-3.75-1.5-3.75 1.5-3.75-1.5-3.75 1.5V4.757c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0c1.1.128 1.907 1.077 1.907 2.185z"/></svg></div>
+            <div class="kpi-label">GST Liability</div>
+            <div class="kpi-value" id="kpiGST">₹0</div>
+            <div class="kpi-sub">CGST + SGST + IGST</div>
+          </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="charts-row">
+          <div class="chart-card">
+            <div class="chart-header">
+              <div>
+                <div class="chart-title">Sales & Purchase Trend</div>
+                <div class="chart-subtitle">Monthly breakdown for current FY</div>
+              </div>
+              <div id="chartPeriodBadge" class="status-pill info">Current FY</div>
+            </div>
+            <div class="chart-canvas-wrap">
+              <canvas id="salesChart"></canvas>
+            </div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-header">
+              <div>
+                <div class="chart-title">Top Customers</div>
+                <div class="chart-subtitle">By revenue share</div>
+              </div>
+            </div>
+            <div class="chart-canvas-wrap">
+              <canvas id="customerChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- GST Summary -->
+        <div class="glass-card mb-20">
+          <div class="chart-header mb-16">
+            <div class="chart-title">GST Summary</div>
+            <button class="btn btn-secondary btn-sm" id="refreshDashboardBtn" type="button">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:14px;height:14px"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/></svg>
+              Refresh
+            </button>
+          </div>
+          <div class="gst-grid">
+            <div class="gst-box"><div class="gst-box-label">Taxable Amount</div><div class="gst-box-value" id="gstTaxable">₹0</div></div>
+            <div class="gst-box"><div class="gst-box-label">CGST</div><div class="gst-box-value text-primary" id="gstCGST">₹0</div></div>
+            <div class="gst-box"><div class="gst-box-label">SGST</div><div class="gst-box-value text-primary" id="gstSGST">₹0</div></div>
+            <div class="gst-box"><div class="gst-box-label">IGST</div><div class="gst-box-value" id="gstIGST">₹0</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════════════════════════════ -->
+      <!-- PANEL 2: SMART CFO CHAT             -->
+      <!-- ════════════════════════════════════ -->
+      <section class="page-panel hidden" id="chatPanel" aria-label="Smart CFO Chat Assistant">
+
+        <!-- CFO Header Bar -->
+        <div class="cfo-header">
+          <div class="cfo-avatar-wrap">
+            <div class="cfo-avatar">🤖</div>
+            <span class="cfo-online-dot"></span>
+          </div>
+          <div class="cfo-info">
+            <div class="cfo-title">Smart Tally CFO</div>
+            <div class="cfo-subtitle" id="cfoSubtitle">Your AI-Powered Business Brain · Always ready</div>
+          </div>
+          <div class="cfo-typing-wrap" id="cfoTypingWrap" style="display:none">
+            <div class="cfo-typing-label">Analyzing Tally data</div>
+            <div class="cfo-typing-dots">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+          <button class="btn btn-ghost btn-sm cfo-clear-btn" id="cfoClearBtn" type="button" title="Clear conversation">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:15px;height:15px"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/></svg>
+            Clear
+          </button>
+        </div>
+
+        <!-- Suggestion Chips -->
+        <div class="chat-suggestions" id="chatSuggestions">
+          <span class="chat-suggestion" data-msg="What is my business status?">📊 Business Status</span>
+          <span class="chat-suggestion" data-msg="Show GST summary this month">📋 GST Summary</span>
+          <span class="chat-suggestion" data-msg="Compare this month vs last month">📅 MoM Compare</span>
+          <span class="chat-suggestion" data-msg="Will I have profit next month?">🔮 Profit Forecast</span>
+          <span class="chat-suggestion" data-msg="Show top 5 customers by revenue">👥 Top Customers</span>
+          <span class="chat-suggestion" data-msg="Which expense increased this month?">💸 Expense Analysis</span>
+          <span class="chat-suggestion" data-msg="Show sales trend this year">📈 Sales Trend</span>
+          <span class="chat-suggestion" data-msg="Show cash flow summary">💰 Cash Flow</span>
+          <span class="chat-suggestion" data-msg="Compare this year vs last year">📅 YoY Compare</span>
+          <span class="chat-suggestion" data-msg="Create sales voucher ₹5000 for ABC Corp">🧾 Create Voucher</span>
+          <span class="chat-suggestion" data-msg="Show stock inventory">📦 Stock Items</span>
+        </div>
+
+        <!-- Chat Layout -->
+        <div class="chat-layout">
+          <div class="chat-messages" id="chatMessages">
+            <!-- Welcome message injected by JS -->
+          </div>
+          <div class="chat-input-row">
+            <textarea class="chat-input" id="chatInput"
+              placeholder="Ask your CFO anything — e.g. 'What is my business status?'"
+              rows="1" aria-label="Chat message input"></textarea>
+            <button class="btn btn-primary" id="chatSendBtn" type="button" aria-label="Send message">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:18px;height:18px"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"/></svg>
+              Send
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── VOUCHER PREVIEW MODAL ── -->
+      <div class="modal-overlay hidden" id="voucherModal" role="dialog" aria-modal="true" aria-label="Voucher Preview">
+        <div class="voucher-preview-card">
+          <div class="voucher-preview-header">
+            <span class="voucher-preview-icon">🧾</span>
+            <div>
+              <div class="voucher-preview-title">Voucher Preview</div>
+              <div class="voucher-preview-sub">Review before pushing to Tally</div>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="voucherModalClose" onclick="document.getElementById('voucherModal').classList.add('hidden')">✕</button>
+          </div>
+          <div class="voucher-preview-body" id="voucherPreviewBody">
+            <!-- Populated by JS -->
+          </div>
+          <div class="voucher-preview-footer">
+            <div class="voucher-gst-note" id="voucherGstNote"></div>
+            <div class="voucher-preview-actions">
+              <button class="btn btn-secondary" onclick="document.getElementById('voucherModal').classList.add('hidden')">Cancel</button>
+              <button class="btn btn-success" id="voucherConfirmBtn">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:16px;height:16px"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                Execute in Tally
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ════════════════════════════════════ -->
+      <!-- PANEL 3: OCR SCANNER                -->
+      <!-- ════════════════════════════════════ -->
+      <section class="page-panel hidden" id="ocrPanel" aria-label="OCR Invoice Scanner">
+        <div class="glass-card mb-20">
+          <div class="card-title">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 3.75H6A2.25 2.25 0 003.75 6v1.5M16.5 3.75H18A2.25 2.25 0 0120.25 6v1.5m0 9V18A2.25 2.25 0 0118 20.25h-1.5m-9 0H6A2.25 2.25 0 013.75 18v-1.5M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            OCR Invoice Scanner
+          </div>
+          <p class="card-description">Upload a PDF or image invoice. AI will extract party name, date, items, and GST details automatically.</p>
+
+          <div class="drop-zone" id="ocrDropZone">
+            <input type="file" id="ocrFileInput" accept=".pdf,.png,.jpg,.jpeg,.webp" aria-label="Upload invoice">
+            <div>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="drop-icon"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 3.75H6A2.25 2.25 0 003.75 6v1.5M16.5 3.75H18A2.25 2.25 0 0120.25 6v1.5m0 9V18A2.25 2.25 0 0118 20.25h-1.5m-9 0H6A2.25 2.25 0 013.75 18v-1.5M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              <p class="drop-title">Drop Invoice PDF or Image</p>
+              <p class="drop-subtitle">Supports PDF, PNG, JPG, WEBP — Max 10MB</p>
+              <button class="btn btn-secondary" type="button" onclick="document.getElementById('ocrFileInput').click()">Browse Files</button>
+            </div>
+          </div>
+
+          <!-- Scan Line Animation -->
+          <div class="scan-line-container mt-16 hidden" id="ocrScanContainer">
+            <div class="scan-line" id="ocrScanLine"></div>
+            <div style="padding:24px; text-align:center; color:var(--txt-muted); font-size:13px;">
+              <div class="loading-spinner" style="margin:0 auto 12px;"></div>
+              Scanning invoice with OCR engine...
+            </div>
+          </div>
+        </div>
+
+        <!-- OCR Results -->
+        <div class="glass-card hidden" id="ocrResultCard">
+          <div class="flex items-center justify-between mb-16">
+            <div class="card-title" style="margin-bottom:0">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              Extracted Invoice Data
+            </div>
+            <span class="status-pill success">✓ Scanned</span>
+          </div>
+          <div class="ocr-result-grid" id="ocrResultGrid">
+            <!-- Populated by JS -->
+          </div>
+          <div class="divider"></div>
+          <div class="flex gap-12">
+            <button class="btn btn-primary" id="ocrPushTallyBtn" type="button">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:16px;height:16px"><path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z"/></svg>
+              Push to Tally
+            </button>
+            <button class="btn btn-secondary" id="ocrResetBtn" type="button">Scan Another</button>
+          </div>
+          <div class="mt-12 hidden" id="ocrPushResult"></div>
+        </div>
+      </section>
+
+      <!-- ════════════════════════════════════ -->
+      <!-- PANEL 4: SMART IMPORT               -->
+      <!-- ════════════════════════════════════ -->
+      <section class="page-panel hidden" id="importPanel" aria-label="Smart Import">
+        <div class="glass-card mb-20">
+          <div class="card-title">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z"/></svg>
+            Smart Import Engine
+          </div>
+          <p class="card-description">Ingest Excel, CSV, JSON, or XML. The Self-Healing Engine auto-maps fields, fixes date formats, and creates missing ledgers automatically.</p>
+
+          <div class="drop-zone" id="importDropZone">
+            <input type="file" id="importFileInput" accept=".json,.xml,.xlsx,.xls,.csv" aria-label="Upload data file">
+            <div>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="drop-icon"><path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z"/></svg>
+              <p class="drop-title">Drag & Drop Your Data File</p>
+              <p class="drop-subtitle">Supports JSON, XML, Excel (.xlsx/.xls), CSV — Max 15MB</p>
+              <button class="btn btn-secondary" type="button" onclick="document.getElementById('importFileInput').click()">Browse Files</button>
+            </div>
+          </div>
+
+          <div class="hidden" id="importFilePreview">
+            <div class="file-preview mt-16">
+              <div class="file-type-badge" id="importFileTypeBadge">XLSX</div>
+              <div class="file-info">
+                <div class="file-name" id="importFileName">file.xlsx</div>
+                <div class="file-size" id="importFileSize">0 KB</div>
+              </div>
+              <button class="btn btn-ghost btn-sm" id="importClearBtn" type="button">✕ Remove</button>
+            </div>
+            <div class="mt-16 flex items-center gap-20">
+              <label class="toggle-wrap">
+                <input type="checkbox" id="dryRunToggle">
+                <span class="toggle-switch"></span>
+                <span class="toggle-label">Dry-Run Only (validate without writing to Tally)</span>
+              </label>
+            </div>
+            <div class="mt-16">
+              <button class="btn btn-primary btn-full btn-lg" id="importBtn" type="button">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:18px;height:18px"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                Import & Push to Tally
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Terminal Output -->
+        <div class="terminal-card hidden" id="importTerminal">
+          <div class="terminal-titlebar">
+            <span class="t-dot red"></span><span class="t-dot yellow"></span><span class="t-dot green"></span>
+            <span class="terminal-title">Smart Import Resolution Terminal</span>
+          </div>
+          <div class="terminal-body" id="importTerminalBody"></div>
+        </div>
+
+        <!-- Import Summary -->
+        <div class="hidden mt-20" id="importSummary">
+          <div class="result-card">
+            <div class="result-icon success" id="importResultIcon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+            </div>
+            <div class="result-title" id="importResultTitle">Import Complete</div>
+            <div class="result-sub" id="importResultSub">All records processed successfully.</div>
+            <table class="meta-table">
+              <tr><td>Records Parsed</td><td id="importParsed">0</td></tr>
+              <tr><td>Successfully Created</td><td id="importSuccess" class="text-emerald">0</td></tr>
+              <tr><td>Failed</td><td id="importFailed" class="text-coral">0</td></tr>
+              <tr><td>Self-Healing Fixes</td><td id="importHealed" class="text-primary">0</td></tr>
+            </table>
+            <button class="btn btn-secondary" id="importResetBtn" type="button">Import Another File</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════════════════════════════ -->
+      <!-- PANEL 5: EXPORT HUB                 -->
+      <!-- ════════════════════════════════════ -->
+      <section class="page-panel hidden" id="exportPanel" aria-label="Export Hub">
+        <div class="glass-card">
+          <div class="card-title">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/></svg>
+            Export Hub
+          </div>
+          <p class="card-description">Fetch any Tally master or transaction data and compile it into a styled Excel workbook or ZIP archive.</p>
+
+          <div class="form-group">
+            <label class="form-label" for="exportCategory">Report Category</label>
+            <select class="form-select" id="exportCategory">
+              <option value="masters">Database Masters (Ledger, Groups, Stock Items)</option>
+              <option value="vouchers">Transaction Vouchers (Sales, Purchase, etc.)</option>
+              <option value="gst">GST Reports (GSTR-1, GSTR-2, Summary)</option>
+              <option value="financials" selected>Financial Reports (Balance Sheet, P&L)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Reports to Include</label>
+            <div class="check-grid" id="exportCheckGrid"></div>
+          </div>
+
+          <div class="form-group hidden" id="exportDateRange">
+            <label class="form-label">Date Range</label>
+            <div class="date-row">
+              <div>
+                <label class="form-label" for="exportStartDate">From</label>
+                <input class="form-input" type="date" id="exportStartDate" value="2026-04-01">
+              </div>
+              <div>
+                <label class="form-label" for="exportEndDate">To</label>
+                <input class="form-input" type="date" id="exportEndDate" value="2026-05-31">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Output Format</label>
+            <div class="radio-card-grid">
+              <label class="radio-card">
+                <input type="radio" name="exportLayout" value="single_sheet" checked>
+                <div class="radio-card-title">📄 Single Workbook</div>
+                <div class="radio-card-desc">All sheets in one Excel file (.xlsx)</div>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="exportLayout" value="multi_file">
+                <div class="radio-card-title">📦 ZIP Archive</div>
+                <div class="radio-card-desc">Individual Excel files packed into ZIP</div>
+              </label>
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-full btn-lg" id="exportBtn" type="button">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:18px;height:18px"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/></svg>
+            Compile & Export Excel
+          </button>
+        </div>
+
+        <!-- Export Result -->
+        <div class="mt-20 hidden" id="exportResult">
+          <div class="result-card">
+            <div class="result-icon success">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+            </div>
+            <div class="result-title">Export Ready!</div>
+            <div class="result-sub">Your Tally data has been compiled successfully.</div>
+            <table class="meta-table">
+              <tr><td>Company</td><td id="exportCompany">-</td></tr>
+              <tr><td>Filename</td><td id="exportFilename">-</td></tr>
+              <tr><td>Items</td><td id="exportItemCount">-</td></tr>
+              <tr><td>Mode</td><td id="exportMode">-</td></tr>
+            </table>
+            <div class="flex gap-12 justify-center">
+              <button class="btn btn-success" id="exportDownloadBtn" type="button">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:16px;height:16px"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+                Download File
+              </button>
+              <button class="btn btn-secondary" id="exportResetBtn" type="button">Export Again</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════════════════════════════ -->
+      <!-- PANEL 6: BULK MIGRATION             -->
+      <!-- ════════════════════════════════════ -->
+      <section class="page-panel hidden" id="bulkPanel" aria-label="Bulk Migration">
+        <div class="glass-card mb-20">
+          <div class="card-title">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 6.878V6a2.25 2.25 0 012.25-2.25h7.5A2.25 2.25 0 0118 6v.878m-12 0c.235-.083.487-.128.75-.128h10.5c.263 0 .515.045.75.128m-12 0A2.25 2.25 0 004.5 9v.878m13.5-3A2.25 2.25 0 0119.5 9v.878m0 0a2.246 2.246 0 00-.75-.128H5.25c-.263 0-.515.045-.75.128m15 0A2.25 2.25 0 0121 12v6a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 18v-6c0-.98.626-1.813 1.5-2.122"/></svg>
+            Bulk Migration Tool
+          </div>
+          <p class="card-description">Upload large datasets (up to 50MB). Processing runs in the background — track progress in real-time.</p>
+
+          <div class="drop-zone" id="bulkDropZone">
+            <input type="file" id="bulkFileInput" accept=".json,.xml,.xlsx,.xls,.csv" aria-label="Upload bulk data file">
+            <div>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="drop-icon"><path stroke-linecap="round" stroke-linejoin="round" d="M6 6.878V6a2.25 2.25 0 012.25-2.25h7.5A2.25 2.25 0 0118 6v.878m-12 0c.235-.083.487-.128.75-.128h10.5c.263 0 .515.045.75.128m-12 0A2.25 2.25 0 004.5 9v.878m13.5-3A2.25 2.25 0 0119.5 9v.878m0 0a2.246 2.246 0 00-.75-.128H5.25c-.263 0-.515.045-.75.128m15 0A2.25 2.25 0 0121 12v6a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 18v-6c0-.98.626-1.813 1.5-2.122"/></svg>
+              <p class="drop-title">Drop Large Dataset File</p>
+              <p class="drop-subtitle">JSON, XML, Excel, CSV — up to 50MB</p>
+              <button class="btn btn-secondary" type="button" onclick="document.getElementById('bulkFileInput').click()">Browse Files</button>
+            </div>
+          </div>
+
+          <div class="hidden mt-16" id="bulkFilePreview">
+            <div class="file-preview">
+              <div class="file-type-badge" id="bulkFileTypeBadge">XLSX</div>
+              <div class="file-info">
+                <div class="file-name" id="bulkFileName">-</div>
+                <div class="file-size" id="bulkFileSize">-</div>
+              </div>
+            </div>
+            <div class="form-group mt-16">
+              <label class="form-label" for="bulkCompanyName">Target Company Name (optional)</label>
+              <input class="form-input" type="text" id="bulkCompanyName" placeholder="Leave blank to use active Tally company">
+            </div>
+            <div class="mt-12">
+              <label class="toggle-wrap">
+                <input type="checkbox" id="bulkDryRun">
+                <span class="toggle-switch"></span>
+                <span class="toggle-label">Dry-Run Only</span>
+              </label>
+            </div>
+            <button class="btn btn-primary btn-full btn-lg mt-16" id="bulkSubmitBtn" type="button">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:18px;height:18px"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z"/></svg>
+              Start Bulk Import
+            </button>
+          </div>
+        </div>
+
+        <!-- Job Progress -->
+        <div class="glass-card hidden" id="bulkJobCard">
+          <div class="flex items-center justify-between mb-16">
+            <div class="chart-title">Job Progress</div>
+            <span class="status-pill info" id="bulkJobStatusBadge">Queued</span>
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-label">
+              <span id="bulkProgressLabel">Processing...</span>
+              <span id="bulkProgressPct">0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="bulkProgressFill" style="width:0%"></div>
+            </div>
+          </div>
+          <table class="meta-table mt-16">
+            <tr><td>Job ID</td><td id="bulkJobId" class="font-mono">-</td></tr>
+            <tr><td>Records Processed</td><td id="bulkJobProcessed">0</td></tr>
+            <tr><td>Success / Failed</td><td id="bulkJobSF">0 / 0</td></tr>
+            <tr><td>Self-Healing Fixes</td><td id="bulkJobFixed">0</td></tr>
+          </table>
+        </div>
+      </section>
+
+      <!-- ════════════════════════════════════ -->
+      <!-- PANEL 7: LOGS                       -->
+      <!-- ════════════════════════════════════ -->
+      <section class="page-panel hidden" id="logsPanel" aria-label="Logs and History">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+          <div class="glass-card">
+            <div class="chart-title mb-16">Export History</div>
+            <div id="exportHistoryList"><div class="empty-state">No exports yet.</div></div>
+          </div>
+          <div class="glass-card">
+            <div class="chart-title mb-16">Import History</div>
+            <div id="importHistoryList"><div class="empty-state">No imports yet.</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════════════════════════════ -->
+      <!-- PANEL 8: SETTINGS                   -->
+      <!-- ════════════════════════════════════ -->
+      <section class="page-panel hidden" id="settingsPanel" aria-label="Settings">
+        <div class="settings-group">
+          <div class="settings-group-header">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"/></svg>
+            Tally Connection
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <div class="settings-row-label">Tally Server URL</div>
+              <div class="settings-row-desc">Supports local (localhost:9000) or remote (ngrok / VPS URL)</div>
+            </div>
+            <div class="settings-row-control" style="display:flex;gap:8px;width:360px">
+              <input class="form-input" type="text" id="tallyUrlInput" value="http://localhost:9000" placeholder="http://localhost:9000">
+              <button class="btn btn-primary btn-sm" id="updateTallyUrlBtn" type="button">Save</button>
+            </div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <div class="settings-row-label">Auto-Sync Interval</div>
+              <div class="settings-row-desc">How often to sync Tally data to local cache</div>
+            </div>
+            <div class="settings-row-control">
+              <select class="form-select" id="syncIntervalSelect" style="width:160px">
+                <option value="2">Every 2 minutes</option>
+                <option value="5" selected>Every 5 minutes</option>
+                <option value="10">Every 10 minutes</option>
+                <option value="30">Every 30 minutes</option>
+                <option value="60">Every hour</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <div class="settings-group-header">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>
+            AI Configuration
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <div class="settings-row-label">AI Provider</div>
+              <div class="settings-row-desc" id="aiProviderStatus">Checking...</div>
+            </div>
+            <div class="settings-row-control">
+              <span class="status-pill info" id="aiProviderBadge">Rule-Based</span>
+            </div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <div class="settings-row-label">Gemini API Key</div>
+              <div class="settings-row-desc">Set GEMINI_API_KEY env variable on the server to enable AI</div>
+            </div>
+            <div class="settings-row-control">
+              <span class="status-pill purple">Server Config</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <div class="settings-group-header">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z"/></svg>
+            Access Control
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <div class="settings-row-label">Current User</div>
+              <div class="settings-row-desc" id="settingsCurrentUser">-</div>
+            </div>
+            <div class="settings-row-control">
+              <button class="btn btn-danger btn-sm" id="settingsLogoutBtn" type="button">Sign Out</button>
+            </div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <div class="settings-row-label">Default Credentials</div>
+              <div class="settings-row-desc">admin / tally123 · accountant / acc@2026 · viewer / view@2026</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <div class="settings-group-header">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"/></svg>
+            API Platform
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <div class="settings-row-label">Swagger API Docs</div>
+              <div class="settings-row-desc">Interactive API explorer for all endpoints</div>
+            </div>
+            <div class="settings-row-control">
+              <a class="btn btn-secondary btn-sm" href="/docs" target="_blank">Open Docs ↗</a>
+            </div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <div class="settings-row-label">Platform Version</div>
+            </div>
+            <div class="settings-row-control">
+              <span class="status-pill purple">v3.0.0</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

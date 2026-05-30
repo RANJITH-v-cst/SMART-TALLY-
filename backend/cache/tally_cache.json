@@ -1,0 +1,511 @@
+{
+  "ledgers": [],
+  "vouchers": [],
+  "stock_items": [
+    {
+      "name": "65W USB C Charger",
+      "reservedname": "",
+      "parent": "Balaji Digital Store",
+      "baseunits": "Nos",
+      "closingbalance": "90 Nos",
+      "openingbalance": "90 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "Acer Aspire 7 Gaming Laptop",
+      "reservedname": "",
+      "parent": "Arun Electronics",
+      "baseunits": "Nos",
+      "closingbalance": "18 Nos",
+      "openingbalance": "18 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "Anker 65W Charger",
+      "reservedname": "",
+      "parent": "Balaji Digital Store",
+      "baseunits": "Nos",
+      "closingbalance": "60 Nos",
+      "openingbalance": "60 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "Apple AirPods Pro 2",
+      "reservedname": "",
+      "parent": "Balaji Digital Store",
+      "baseunits": "Nos",
+      "closingbalance": "50 Nos",
+      "openingbalance": "50 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "BenQ 24 Inch Monitor",
+      "reservedname": "",
+      "parent": "Electronics Items",
+      "baseunits": "Nos",
+      "closingbalance": "20 Nos",
+      "openingbalance": "20 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "Bose SoundLink Mini",
+      "reservedname": "",
+      "parent": "Balaji Digital Store",
+      "baseunits": "Nos",
+      "closingbalance": "22 Nos",
+      "openingbalance": "22 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "Canon EOS R50 Camera",
+      "reservedname": "",
+      "parent": "Balaji Digital Store",
+      "baseunits": "Nos",
+      "closingbalance": "10 Nos",
+      "openingbalance": "10 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "Cotten Bed",
+      "reservedname": "",
+      "parent": "Arun Electronics",
+      "baseunits": "Nos",
+      "closingbalance": "",
+      "openingbalance": "",
+      "languagename.list": ""
+    },
+    {
+      "name": "CPU Cooler",
+      "reservedname": "",
+      "parent": "Arun Electronics",
+      "baseunits": "Nos",
+      "closingbalance": "22 Nos",
+      "openingbalance": "22 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "D",
+      "reservedname": "",
+      "parent": "Arun Electronics",
+      "baseunits": "Nos",
+      "closingbalance": "",
+      "openingbalance": "",
+      "languagename.list": ""
+    },
+    {
+      "name": "Dell Inspiron 5430 Laptop",
+      "reservedname": "",
+      "parent": "Arun Electronics",
+      "baseunits": "Nos",
+      "closingbalance": "30 Nos",
+      "openingbalance": "30 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "Drone DJI Mini 4 Pro",
+      "reservedname": "",
+      "parent": "Electronics Items",
+      "baseunits": "Nos",
+      "closingbalance": "5 Nos",
+      "openingbalance": "5 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "Extension Board 6 Socket",
+      "reservedname": "",
+      "parent": "Electronics Items",
+      "baseunits": "Nos",
+      "closingbalance": "80 Nos",
+      "openingbalance": "80 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "External SSD 1TB",
+      "reservedname": "",
+      "parent": "Electronics Items",
+      "baseunits": "Nos",
+      "closingbalance": "18 Nos",
+      "openingbalance": "18 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "Fitbit Charge 6",
+      "reservedname": "",
+      "parent": "Electronics Items",
+      "baseunits": "Nos",
+      "closingbalance": "30 Nos",
+      "openingbalance": "30 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "Garmin Vivosmart 5",
+      "reservedname": "",
+      "parent": "Electronics Items",
+      "baseunits": "Nos",
+      "closingbalance": "25 Nos",
+      "openingbalance": "25 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "Google Nest Mini",
+      "reservedname": "",
+      "parent": "Electronics Items",
+      "baseunits": "Nos",
+      "closingbalance": "40 Nos",
+      "openingbalance": "40 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "GoPro Hero 12 Black",
+      "reservedname": "",
+      "parent": "Electronics Items",
+      "baseunits": "Nos",
+      "closingbalance": "12 Nos",
+      "openingbalance": "12 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "Graphics Card RTX 4060",
+      "reservedname": "",
+      "parent": "Electronics Items",
+      "baseunits": "Nos",
+      "closingbalance": "6 Nos",
+      "openingbalance": "6 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "HDMI Cable 10ft",
+      "reservedname": "",
+      "parent": "Electronics Items",
+      "baseunits": "Nos",
+      "closingbalance": "85 Nos",
+      "openingbalance": "85 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "HP DeskJet 2723 Printer",
+      "reservedname": "",
+      "parent": "Electronics Items",
+      "baseunits": "Nos",
+      "closingbalance": "14 Nos",
+      "openingbalance": "14 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "HP Pavilion 15 Laptop",
+      "reservedname": "",
+      "parent": "Electronics Items",
+      "baseunits": "Pcs",
+      "closingbalance": "350 Pcs",
+      "openingbalance": "250 Pcs",
+      "languagename.list": ""
+    },
+    {
+      "name": "iPad 10th Generation",
+      "reservedname": "",
+      "parent": "Electronics Items",
+      "baseunits": "Nos",
+      "closingbalance": "9 Nos",
+      "openingbalance": "9 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "iPhone 16 Pro Max 256GB",
+      "reservedname": "",
+      "parent": "Electronics Items",
+      "baseunits": "Nos",
+      "closingbalance": "18 Nos",
+      "openingbalance": "18 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "JBL Flip 6 Bluetooth Speaker",
+      "reservedname": "",
+      "parent": "Electronics Items",
+      "baseunits": "Nos",
+      "closingbalance": "35 Nos",
+      "openingbalance": "35 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "Kingston 512GB NVMe SSD",
+      "reservedname": "",
+      "parent": "Electronics Items",
+      "baseunits": "Nos",
+      "closingbalance": "40 Nos",
+      "openingbalance": "40 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "Laptop Sleeve 15 Inch",
+      "reservedname": "",
+      "parent": "Electronics Items",
+      "baseunits": "Nos",
+      "closingbalance": "70 Nos",
+      "openingbalance": "70 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "Lenovo ThinkPad E14",
+      "reservedname": "",
+      "parent": "Electronics Items",
+      "baseunits": "Nos",
+      "closingbalance": "15 Nos",
+      "openingbalance": "15 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "LG 65 Inch OLED TV",
+      "reservedname": "",
+      "parent": "Electronics Items",
+      "baseunits": "Nos",
+      "closingbalance": "8 Nos",
+      "openingbalance": "8 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "Logitech MX Master 3S Mouse",
+      "reservedname": "",
+      "parent": "Electronics Items",
+      "baseunits": "Nos",
+      "closingbalance": "60 Nos",
+      "openingbalance": "60 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "MacBook Air M3",
+      "reservedname": "",
+      "parent": "Electronics Items",
+      "baseunits": "Nos",
+      "closingbalance": "8 Nos",
+      "openingbalance": "8 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "Mi Power Bank 20000mAh",
+      "reservedname": "",
+      "parent": "Electronics Items",
+      "baseunits": "Nos",
+      "closingbalance": "80 Nos",
+      "openingbalance": "80 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "Mobile Stand",
+      "reservedname": "",
+      "parent": "Electronics Items",
+      "baseunits": "Nos",
+      "closingbalance": "150 Nos",
+      "openingbalance": "150 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "MSI Gaming Monitor 27 Inch",
+      "reservedname": "",
+      "parent": "Electronics Items",
+      "baseunits": "Nos",
+      "closingbalance": "14 Nos",
+      "openingbalance": "14 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "Noise ColorFit Pro 4",
+      "reservedname": "",
+      "parent": "Electronics Items",
+      "baseunits": "Nos",
+      "closingbalance": "65 Nos",
+      "openingbalance": "65 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "OnePlus 12R 16GB",
+      "reservedname": "",
+      "parent": "Electronics Items",
+      "baseunits": "Nos",
+      "closingbalance": "35 Nos",
+      "openingbalance": "35 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "Philips 43 Inch Smart TV",
+      "reservedname": "",
+      "parent": "Electronics Items",
+      "baseunits": "Nos",
+      "closingbalance": "16 Nos",
+      "openingbalance": "16 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "RAM 16GB DDR5",
+      "reservedname": "",
+      "parent": "Electronics Items",
+      "baseunits": "Nos",
+      "closingbalance": "40 Nos",
+      "openingbalance": "40 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "Realme 12 Pro Plus",
+      "reservedname": "",
+      "parent": "Electronics Items",
+      "baseunits": "Nos",
+      "closingbalance": "40 Nos",
+      "openingbalance": "40 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "Redmi Note 13 Pro",
+      "reservedname": "",
+      "parent": "Electronics Items",
+      "baseunits": "Nos",
+      "closingbalance": "52 Nos",
+      "openingbalance": "52 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "Samsung 55 Inch QLED TV",
+      "reservedname": "",
+      "parent": "Electronics Items",
+      "baseunits": "Nos",
+      "closingbalance": "-168 Nos",
+      "openingbalance": "12 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "Samsung Galaxy Buds 3",
+      "reservedname": "",
+      "parent": "Electronics Items",
+      "baseunits": "Nos",
+      "closingbalance": "45 Nos",
+      "openingbalance": "45 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "Samsung Galaxy S24 Ultra",
+      "reservedname": "",
+      "parent": "Electronics Items",
+      "baseunits": "Nos",
+      "closingbalance": "25 Nos",
+      "openingbalance": "25 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "Seagate 2TB External HDD",
+      "reservedname": "",
+      "parent": "Electronics Items",
+      "baseunits": "Nos",
+      "closingbalance": "28 Nos",
+      "openingbalance": "28 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "Smart LED Bulb",
+      "reservedname": "",
+      "parent": "Electronics Items",
+      "baseunits": "Nos",
+      "closingbalance": "100 Nos",
+      "openingbalance": "100 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "Sony Bravia 55 Inch 4K TV",
+      "reservedname": "",
+      "parent": "Electronics Items",
+      "baseunits": "Nos",
+      "closingbalance": "10 Nos",
+      "openingbalance": "10 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "Sony WH-1000XM5 Headphones",
+      "reservedname": "",
+      "parent": "Electronics Items",
+      "baseunits": "Nos",
+      "closingbalance": "20 Nos",
+      "openingbalance": "20 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "Tablet Samsung Galaxy Tab S9",
+      "reservedname": "",
+      "parent": "Electronics Items",
+      "baseunits": "Nos",
+      "closingbalance": "22 Nos",
+      "openingbalance": "12 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "TP-Link WiFi 6 Router",
+      "reservedname": "",
+      "parent": "Electronics Items",
+      "baseunits": "Nos",
+      "closingbalance": "45 Nos",
+      "openingbalance": "45 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "Type C Data Cable 2M",
+      "reservedname": "",
+      "parent": "Electronics Items",
+      "baseunits": "Nos",
+      "closingbalance": "120 Nos",
+      "openingbalance": "120 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "UPS 600VA",
+      "reservedname": "",
+      "parent": "Electronics Items",
+      "baseunits": "Nos",
+      "closingbalance": "25 Nos",
+      "openingbalance": "25 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "Vivo T3 5G",
+      "reservedname": "",
+      "parent": "Electronics Items",
+      "baseunits": "Nos",
+      "closingbalance": "38 Nos",
+      "openingbalance": "38 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "Webcam 1080p",
+      "reservedname": "",
+      "parent": "Electronics Items",
+      "baseunits": "Nos",
+      "closingbalance": "35 Nos",
+      "openingbalance": "35 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "Wireless Earbuds Realme Buds",
+      "reservedname": "",
+      "parent": "Electronics Items",
+      "baseunits": "Nos",
+      "closingbalance": "65 Nos",
+      "openingbalance": "65 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "Wireless Mouse Logitech",
+      "reservedname": "",
+      "parent": "Electronics Items",
+      "baseunits": "Nos",
+      "closingbalance": "75 Nos",
+      "openingbalance": "75 Nos",
+      "languagename.list": ""
+    },
+    {
+      "name": "Zebronics Gaming Keyboard",
+      "reservedname": "",
+      "parent": "Electronics Items",
+      "baseunits": "Nos",
+      "closingbalance": "55 Nos",
+      "openingbalance": "55 Nos",
+      "languagename.list": ""
+    }
+  ],
+  "synced_at": "2026-05-30T14:37:09.627504"
+}
